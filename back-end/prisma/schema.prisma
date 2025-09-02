@@ -1,0 +1,106 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Usuario {
+  id          String        @id @default(auto()) @map("_id") @db.ObjectId
+  nome        String
+  email       String        @unique
+  foto        String?
+  senha       String
+
+  notificacoes Notificacao[] @relation("UsuarioNotificacoes")
+  atividades   Atividade[]   @relation("UsuarioAtividades")
+}
+
+model Notificacao {
+  id           String     @id @default(auto()) @map("_id") @db.ObjectId
+  tipo         String
+  texto        String
+  titulo       String
+  data_criacao DateTime
+
+  id_usuario   String     @db.ObjectId
+  usuario      Usuario    @relation("UsuarioNotificacoes", fields: [id_usuario], references: [id])
+
+  id_subtarefa String     @db.ObjectId
+  subtarefa    SubTarefa  @relation("SubTarefaNotificacoes", fields: [id_subtarefa], references: [id])
+}
+
+model Projeto {
+  id                    String    @id @default(auto()) @map("_id") @db.ObjectId
+  titulo                String
+  descricao             String
+  data_limite           DateTime
+  data_entrega          DateTime?
+  data_criacao          DateTime
+  anexo                 String?
+  status                String
+
+  ids_membros           String[]  @db.ObjectId
+  ids_administradores   String[]  @db.ObjectId
+  id_gestor             String    @db.ObjectId
+
+  tarefas               Tarefa[]
+}
+
+model Tarefa {
+  id            String      @id @default(auto()) @map("_id") @db.ObjectId
+  titulo        String
+  descricao     String
+  data_criacao  DateTime
+  data_limite   DateTime
+  data_entrega  DateTime?
+  anexo         String?
+  ordem         Float
+  status        String
+
+  id_projeto    String      @db.ObjectId
+  projeto       Projeto     @relation(fields: [id_projeto], references: [id])
+
+  subtarefas    SubTarefa[]
+}
+
+model SubTarefa {
+  id            String        @id @default(auto()) @map("_id") @db.ObjectId
+  titulo        String
+  descricao     String
+  data_criacao  DateTime
+  data_limite   DateTime
+  data_entrega  DateTime?
+  anexo         String?
+  ordem         Float
+  status        String
+
+  ids_membros   String[]      @db.ObjectId
+
+  id_tarefa     String        @db.ObjectId
+  tarefa        Tarefa        @relation(fields: [id_tarefa], references: [id])
+
+  atividades    Atividade[]   @relation("SubTarefaAtividades")
+  notificacoes  Notificacao[] @relation("SubTarefaNotificacoes")
+}
+
+model Atividade {
+  id              String     @id @default(auto()) @map("_id") @db.ObjectId
+  descricao       String
+  data_realizacao DateTime
+  anexo           String?
+
+  id_membro       String     @db.ObjectId
+  usuario         Usuario    @relation("UsuarioAtividades", fields: [id_membro], references: [id])
+
+  id_subtarefa    String     @db.ObjectId
+  subtarefa       SubTarefa  @relation("SubTarefaAtividades", fields: [id_subtarefa], references: [id])
+}

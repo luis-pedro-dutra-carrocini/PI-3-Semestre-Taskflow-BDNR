@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taskflow - Meus Projetos</title>
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="img/icones/icone-TF.png" type="image/x-icon">
+</head>
+
+
+<body>
+
+    <header>
+        <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+            <img src="img/logos/logocoloridoheader.png" alt="TaskFlow" class="logo-header">
+        </div>
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        <nav>
+            <a href="sobre.html">Sobre nós</a>
+            <a href="contato.html">Fale conosco</a>
+            <a href="gerenciarnotificacoes.html" title="Notificações"><img alt="Notificações" class="icon-img img-not" id="img-not" src="img/icones/sino-de-notificacao.png" /><label class="txt-not">Notificações</label></a>
+            <a title="Meu Perfil" onclick="window.location.href='alterarDadosUsuario.html'"><img id='meu-perfil' src="img/icones/meu-perfil.png" alt="Perfil" class="icon-img img-not menu-foto-perfil" ><label class="txt-not">Meu Perfil</label></a>
+            <a onclick="encerrarSessao()" title="Sair"><img alt="Sair" class="icon-sair img-not" src="img/icones/sair.png" /><label class="txt-not">Sair</label></a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="projects">
+            <h2 class="section-title">MEUS PROJETOS</h2>
+            <select class="btn status" id="statusBtn" onchange="statusProjetos()">
+                <option value="todos">STATUS &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▾</option>
+                <option value="todos">Todos &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▾</option>
+                <option value="pendentes">Pendentes &nbsp;&nbsp;&nbsp;▾</option>
+                <option value="atrasados">Atrasados &nbsp;&nbsp;&nbsp;&nbsp;▾</option>
+                <option value="concluidos">Concluídos &nbsp;&nbsp;▾</option>
+            </select>
+
+            <a onclick="abrirPopupProjeto()" class="btn dark">NOVO PROJETO</a>
+            
+
+            <br><br>
+            <div class="project-group">
+                <h3 class="category-title" onclick="ocultarProjetos('projetosGestor', 'titleGestor', 'GESTOR')" id="titleGestor" title="Oculta/Mostrar">› GESTOR</h3>
+                <div id="projetosGestor" style="display: block;">
+                    <p class="pAvisoProjetos" id="pAvisoGestor">Você não possui nenhum projeto sob a sua gestão! Clique em NOVO PROJETO para criar um!</p>
+                    <div id="projetosGestorAtrasados" class="project-unique"></div>
+                    <div id="projetosGestorPendentes" class="project-unique"></div>
+                    <div id="projetosGestorConcluidos" class="project-unique"></div>
+                </div>
+            </div>
+
+            <div class="project-group">
+                <h3 class="category-title" onclick="ocultarProjetos('projetosAdministrador', 'titleAdministrador', 'ADMINISTRADOR')" id="titleAdministrador" title="Oculta/Mostrar">› ADMINISTRADOR</h3>
+                <div id="projetosAdministrador" style="display: block;">
+                    <p class="pAvisoProjetos" id="pAvisoAdministrador">Você não participa de nenhum projeto como Administrador!</p>
+                    <div id="projetosAdmAtrasados" class="project-unique"></div>
+                    <div id="projetosAdmPendentes" class="project-unique"></div>
+                    <div id="projetosAdmConcluidos" class="project-unique"></div>
+                </div>
+            </div>
+
+            <div class="project-group">
+                <h3 class="category-title" onclick="ocultarProjetos('projetosMembro','titleMembro','MEMBRO')" id="titleMembro" title="Oculta/Mostrar">› MEMBRO</h3>
+                <div id="projetosMembro" style="display: block;">
+                    <p class="pAvisoProjetos" id="pAvisoMembro">Você não participa de nenhum projeto como Membro!</p>
+                    <div id="projetosMembroAtrasados" class="project-unique"></div>
+                    <div id="projetosMembroPendentes" class="project-unique"></div>
+                    <div id="projetosMembroConcluidos" class="project-unique"></div>
+                </div>
+            </div>
+        </section>
+
+        <div id="meuPopup" class="popup-overlay" style="display: none;">
+            <div class="popup-conteudo">
+                <input type="text" id="idProjeto" name="idProjeto" style="display: none;"/>
+                <h2 class="popup-titulo">Dados do Projeto</h2>
+
+                <label for="titulo">Título</label>
+                <input type="text" id="titulo" name="titulo" placeholder="Título do Projeto" required />
+
+                <label for="descricao">Descrição</label>
+                <textarea id="descricao" name="descricao" rows="2"  placeholder="Descrição do projeto"
+                    required></textarea>
+
+                <label for="dataLimite">Data máxima de entrega</label>
+                <input type="date" id="dataLimite" name="dataLimite" required />
+
+                <label for="anexo">Substituir Arquivo de Anexo</label>
+                <input type="file" id="anexo" name="anexo"
+                    accept=".pdf, .doc, .docx, .ppt, .pptx, .xls, .xlsx, .txt, .jpeg, .jpg, .png, .zip" />
+
+                <p id="msgAviso" class="msgAviso"></p>
+
+                <button type="button" onclick="alterarProjeto()">ALTERAR</button>
+                <div onclick="fecharPopup()" class="btn-cancelar">CANCELAR</div>
+                <br><br>
+            </div>
+        </div>
+
+        <div id="criarProjetoPopup" class="popup-overlay" style="display: none;">
+            <div class="popup-conteudo">
+                <h2 class="popup-titulo">Criar Projeto</h2>
+
+                <input type="text" id="tituloCri" name="tituloCri" placeholder="Título" required />
+
+                <textarea id="descricaoCri" name="descricaoCri" placeholder="Descrição" required></textarea>
+
+                <label for="arquivoCri">Anexo do Projeto (Opcional)</label>
+                <input type="file" id="arquivoCri" name="arquivoCri" accept=".pdf, .doc, .docx, .ppt, .pptx, .xls, .xlsx, .txt, .jpeg, .jpg, .png, .zip" />
+
+                <label for="dataEntregaCri">Data Máxima  de Entrega</label>
+                <input type="date" id="dataEntregaCri" name="dataEntregaCri" required />
+
+                <p id="msgAvisoCri" class="msgAviso"></p>
+
+                <button type="button" class="criar-btn" onclick="criarProjeto()">CRIAR</button>
+                <div onclick="fecharPopupProjeto()" class="btn-cancelar">CANCELAR</div>
+            </div>
+        </div>
+
+        <div id="gestaoPopup" class="popup-overlay" style="display: none;">
+            <div class="popup-conteudo">
+                <input type="text" id="idProjetoGestaoMembros" name="idProjetoGestaoMembros" style="display: none;" />
+                <span class="fechar" onclick="fecharPopupGestao()">&times;</span>
+                <h2 class="popup-titulo">Gerenciar Membros e Administradores</h2>
+
+                <!-- Membros -->
+                <h3>Membros</h3>
+                <div id="listaMembros" class="lista-usuarios">
+                    <!-- Lista preenchida dinamicamente com JS -->
+                </div>
+                <input type="email" id="emailNovoMembro" placeholder="E-mail do novo membro" />
+                <button type="button" onclick="adicionarMembro()">Adicionar Membro</button>
+
+                <hr style="margin: 20px 0;">
+
+                <!-- Administradores -->
+                <h3>Administradores</h3>
+                <div id="listaAdmins" class="lista-usuarios">
+                    <!-- Lista preenchida dinamicamente com JS -->
+                </div>
+                <input type="email" id="emailNovoAdmin" placeholder="E-mail do novo administrador" />
+                <button type="button" onclick="adicionarAdmin()">Adicionar Administrador</button>
+
+                <hr style="margin: 20px 0;">
+
+                <!-- Ceder cargo de gestor -->
+                <h3>Ceder Cargo de Gestor</h3>
+                <select id="novoGestor" class="select-gestor">
+                    <option value=""></option>
+                </select>
+                <input type="password" id="senhaGestor" placeholder="Digite a senha para ceder o cargo" />
+                <button type="button" onclick="cederCargoGestor()">Ceder Cargo</button>
+
+                <p id="msgAvisoGestao" class="mensagem-erro"></p>
+            </div>
+        </div>
+
+
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-left">
+                <img src="img/logos/logocoloridoheader.png" alt="Taskflow Logo" class="footer-logo">
+                <p>O site completo para gerenciamento de tarefas.</p>
+            </div>
+            <div class="footer-links">
+                <a href="sobre.html">Sobre Nós</a>
+                <a href="contato.html">Fale Conosco</a>
+                <a href="termosUso.html">Termos de Uso</a>
+                <a href="politicaPrivacidade.html">Política de Privacidade</a>
+            </div><br>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Taskflow</p>
+        </div>
+    </footer>
+
+    <script src="js/home.js"></script>
+    <script src="js/login.js"></script>
+    <script src="js/menuMobile.js"></script>
+
+    <script>
+        window.onload = sessaoIniGeral();
+        window.onload = carregarProjetos();
+    </script>
+</body>
+
+
+</html>
