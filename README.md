@@ -1,5 +1,5 @@
 # DSM-P3-G09-2025-1
-Repositório do GRUPO 09 do Projeto Interdisciplinar do 3º semestre DSM 2025/1. Alunos: Larissa Coutinho Ferreira, Luís Pedro Dutra Carrocini, Maria Luiza Barbosa (Trancou o curso).
+Repositório do GRUPO 09 do Projeto Interdisciplinar do 3º semestre DSM 2025/1. Alunos: Larissa Coutinho Ferreira, Luís Pedro Dutra Carrocini, Maria Luiza Barbosa (Trancou o curso durante o desenvolvimento do projeto). Link para o [repositório original](https://github.com/FatecFranca/DSM-P3-G09-2025-1/).
 
 ---
 <br>
